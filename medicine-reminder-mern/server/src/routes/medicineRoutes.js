@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { createMedicine, deleteMedicine, listMedicines, markTaken, updateMedicine } from '../controllers/medicineController.js';
+import { protect } from '../middleware/auth.js';
+const router = Router();
+router.use(protect);
+router.get('/', listMedicines);
+router.post('/', createMedicine);
+router.put('/:id', updateMedicine);
+router.patch('/:id/taken', markTaken);
+router.delete('/:id', deleteMedicine);
+export default router;
